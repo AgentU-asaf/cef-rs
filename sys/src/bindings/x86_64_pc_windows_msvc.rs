@@ -8848,10 +8848,13 @@ pub struct _cef_browser_host_t {
     pub set_ax_viewport_collapse: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, enabled: ::std::os::raw::c_int),
     >,
+    #[doc = "\n AgentMux extension: put this browser's zoom level into isolated\n (per-tab) mode, so subsequent set_zoom_level/get_zoom_level calls on this\n browser are scoped to this browser alone. This function can only be\n called on the UI thread. Appended unconditionally at the end of the\n struct so its presence/offset doesn't shift any other field -- same\n append-only pattern as CefWindow::BeginWindowDrag (see agentmuxai/cef PR #3).\n"]
+    pub set_zoom_isolated:
+        ::std::option::Option<unsafe extern "C" fn(self_: *mut _cef_browser_host_t)>,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 592usize];
+    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 600usize];
     ["Alignment of _cef_browser_host_t"][::std::mem::align_of::<_cef_browser_host_t>() - 8usize];
     ["Offset of field: _cef_browser_host_t::base"]
         [::std::mem::offset_of!(_cef_browser_host_t, base) - 0usize];
